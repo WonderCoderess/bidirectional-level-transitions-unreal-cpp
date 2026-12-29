@@ -6,7 +6,7 @@ The idea was simple: the player should be able to move between levels in both di
 
 ## Video showcase
 
-[![Watch the bidirectional level transition showcase on YouTube](screenshots/portal-showcase-thumbnail.png)](https://youtu.be/QzJipN2WK8M)
+[![Watch the bidirectional level transition showcase on YouTube](media/portal-showcase-thumbnail.png)](https://youtu.be/QzJipN2WK8M)
 
 [Watch the full showcase on YouTube](https://youtu.be/QzJipN2WK8M)
 
