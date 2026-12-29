@@ -6,7 +6,7 @@ The idea was simple: the player should be able to move between levels in both di
 
 ## Video showcase
 
-[![Watch the bidirectional level transition showcase on YouTube](media/portal-showcase-thumbnail.png)](https://youtu.be/QzJipN2WK8M)
+[![Watch the bidirectional level transition showcase on YouTube](screenshots/portal-showcase-thumbnail.png)](https://youtu.be/QzJipN2WK8M)
 
 [Watch the full showcase on YouTube](https://youtu.be/QzJipN2WK8M)
 
@@ -93,6 +93,21 @@ flowchart TD
 
 The transition uses level loading, not teleportation within a single persistent map or seamless multiplayer travel.
 
+## Source Code Availability
+
+The repository includes the C++ implementation of the portal actor:
+
+| Source file | Responsibility |
+| --- | --- |
+| [LevelExit.h](Source/LevelExit.h) | Actor declaration, components and configurable transition properties. |
+| [LevelExit.cpp](Source/LevelExit.cpp) | Player overlap handling, validation, input control, camera fade, delayed level loading and cancellation. |
+
+The actor uses an event-driven design with ticking disabled. Each placed instance can define its own destination level and portal IDs. The destination level is stored as a soft world reference, and its package is checked before starting the transition.
+
+The custom GameInstance and GameMode are part of the larger **A Soul in Three** project and are not included in this repository. Their responsibilities within the portal system are represented in the architecture diagram above.
+
+The source files depend on the original project, including its custom GameInstance and Niagara module. This showcase is not a standalone or plug-and-play implementation.
+
 ## Portal configuration
 
 The same portal actor can be configured differently for each placed instance in the editor.
@@ -107,7 +122,9 @@ The same portal actor can be configured differently for each placed instance in 
 | `FadeDuration` | Time allowed for the departure camera fade. |
 | `PortalMesh` / `PortalEffect` | Visual components, independent of the transition logic. |
 
-For a two-way connection, both ends are configured with matching destination IDs. For example, a portal in Deer points to an arrival portal in Pharaoh, and that Pharaoh portal points back to Deer. A second pair connects Pharaoh and Fern.
+For a two-way connection, each portal’s destination ID matches the receiving portal’s own ID. For example, a portal in Deer points to an arrival portal in Pharaoh, and that Pharaoh portal points back to Deer. A second pair connects Pharaoh and Fern.
+
+A portal can also be configured as arrival-only by leaving both departure properties empty.
 
 The arrival point should be outside the receiving trigger volume and have enough room for the player's collision capsule. This is especially important when the player can immediately return through the portal.
 
@@ -135,6 +152,10 @@ The showcase demonstrates the normal route in both directions. The configuration
 - Niagara for portal visuals
 
 This repository is a technical portfolio showcase for one system from **A Soul in Three**, rather than a complete playable Unreal Engine project or an asset pack. The full chamber environments and third-party assets are not included here.
+
+## Development history
+
+This system builds on my earlier [Sci-Fi Portal — Unreal Engine C++ prototype](https://github.com/WonderCoderess/portal-unreal-cpp-showcase). The original showcase documents the first approach, including a Blueprint-based spawn selection and portal confirmation UI. The revised system focuses on C++ destination resolution, player spawning, configuration validation and fallback handling.
 
 ## Author
 
