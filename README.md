@@ -99,8 +99,8 @@ The repository includes the C++ implementation of the portal actor:
 
 | Source file | Responsibility |
 | --- | --- |
-| [LevelExit.h](Source/LevelExit.h) | Actor declaration, components and configurable transition properties. |
-| [LevelExit.cpp](Source/LevelExit.cpp) | Player overlap handling, validation, input control, camera fade, delayed level loading and cancellation. |
+| [LevelExit.h](source/LevelExit.h) | Actor declaration, components and configurable transition properties. |
+| [LevelExit.cpp](source/LevelExit.cpp) | Player overlap handling, validation, input control, camera fade, delayed level loading and cancellation. |
 
 The actor uses an event-driven design with ticking disabled. Each placed instance can define its own destination level and portal IDs. The destination level is stored as a soft world reference, and its package is checked before starting the transition.
 
